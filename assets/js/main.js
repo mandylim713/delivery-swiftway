@@ -86,3 +86,39 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     }
   });
 });
+
+
+// ── Hero Background Slider ────────────────────────────────
+(function() {
+  const slider = document.getElementById('heroSlider');
+  if (!slider) return;
+  const slides  = Array.from(slider.querySelectorAll('.hero-slide'));
+  const dots    = Array.from(document.querySelectorAll('#heroSlideDots .hero-dot'));
+  const eyebrow = document.getElementById('heroSlideEyebrow');
+  const prevBtn = document.getElementById('heroPrev');
+  const nextBtn = document.getElementById('heroNext');
+  if (slides.length < 2) return;
+
+  let current = 0;
+  let timer = null;
+
+  function goTo(idx) {
+    current = (idx + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    if (eyebrow && slides[current].dataset.eyebrow) {
+      eyebrow.textContent = slides[current].dataset.eyebrow;
+    }
+  }
+
+  function startAuto() {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 5500);
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+  dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); startAuto(); }));
+
+  startAuto();
+})();

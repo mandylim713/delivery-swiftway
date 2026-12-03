@@ -87,9 +87,13 @@ if ($rawTn !== null) {
   </div>
 </header>
 
-<!-- ░░ HERO ░░ -->
+<!-- ░░ HERO SLIDER ░░ -->
 <section class="hero" id="tracker">
-  <div class="hero-img-bg"></div>
+  <div class="hero-slider" id="heroSlider" aria-hidden="true">
+    <div class="hero-slide active" style="background-image:url('assets/images/hero-freight.jpg');" data-eyebrow="Air &amp; Ground Express · 11 Global Carriers"></div>
+    <div class="hero-slide" style="background-image:url('assets/images/harbor-freight.jpg');" data-eyebrow="Ocean &amp; Port Freight · Global Maritime Corridors"></div>
+    <div class="hero-slide" style="background-image:url('assets/images/courier-delivery.jpg');" data-eyebrow="Last-Mile Delivery · Verified Doorstep Handover"></div>
+  </div>
   <div class="hero-overlay"></div>
   <div class="hero-grid-pattern"></div>
 
@@ -97,7 +101,7 @@ if ($rawTn !== null) {
     <div class="hero-text">
       <div class="hero-eyebrow">
         <span class="eyebrow-pulse"></span>
-        Global Express &amp; Freight Network · 24/7 Telemetry
+        <span id="heroSlideEyebrow">Air &amp; Ground Express · 11 Global Carriers</span>
       </div>
       <h1 class="hero-headline">
         Precision Global Logistics.<br>
@@ -119,6 +123,17 @@ if ($rawTn !== null) {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           On-Time SLA
         </div>
+      </div>
+
+      <!-- Hero Slider Controls -->
+      <div class="hero-slider-controls" aria-label="Hero slide controls">
+        <button type="button" class="hero-slide-btn" id="heroPrev" aria-label="Previous slide">‹</button>
+        <div class="hero-slide-dots" id="heroSlideDots">
+          <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+          <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+        </div>
+        <button type="button" class="hero-slide-btn" id="heroNext" aria-label="Next slide">›</button>
       </div>
     </div>
 
@@ -251,31 +266,35 @@ if ($rawTn !== null) {
         <div class="progress-bar" style="width:<?php echo $progress ?>%; background:<?php echo $color ?>;"></div>
       </div>
 
-      <!-- Current Checkpoint Bar -->
-      <?php if ($currentLoc !== ''): ?>
-      <div class="live-location-bar">
-        <div class="live-location-left">
-          <div class="loc-pin">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <!-- Visual Route Corridor -->
+      <div class="route-corridor">
+        <div class="route-node">
+          <div class="route-node-tag">ORIGIN</div>
+          <div class="route-node-title"><?php echo htmlspecialchars($trackingResult['sender_name']) ?></div>
+          <div class="route-node-sub"><?php echo htmlspecialchars($trackingResult['sender_address']) ?></div>
+        </div>
+
+        <div class="route-track">
+          <div class="route-track-line">
+            <div class="route-track-fill" style="width:<?php echo $progress ?>%; background:<?php echo htmlspecialchars($carrier['accent']) ?>;"></div>
           </div>
-          <div>
-            <div class="loc-label">Current Checkpoint</div>
-            <div class="loc-value"><?php echo htmlspecialchars($currentLoc) ?></div>
+          <div class="route-checkpoint-pill" style="border-color:<?php echo $color ?>44; color:<?php echo $color ?>;">
+            <span class="live-dot" style="background:<?php echo $color ?>;"></span>
+            <span><?php echo htmlspecialchars($currentLoc !== '' ? $currentLoc : $label) ?></span>
           </div>
         </div>
-        <div class="live-location-right">
-          <div class="loc-label">Estimated Delivery</div>
-          <div class="loc-value">
-            <?php echo $trackingResult['estimated_delivery'] ? date('D, M j, Y', strtotime($trackingResult['estimated_delivery'])) : 'Pending Schedule' ?>
-          </div>
+
+        <div class="route-node route-node-end">
+          <div class="route-node-tag">DESTINATION</div>
+          <div class="route-node-title"><?php echo htmlspecialchars($trackingResult['recipient_name']) ?></div>
+          <div class="route-node-sub"><?php echo htmlspecialchars($trackingResult['recipient_address']) ?></div>
         </div>
       </div>
-      <?php endif; ?>
 
       <!-- Milestone Stepper -->
       <?php
         $milestones      = ['pending', 'picked_up', 'in_transit', 'out_for_delivery', 'delivered'];
-        $milestoneLabels = ['Registered', 'Picked Up', 'In Transit', 'Out for Delivery', 'Delivered'];
+        $milestoneLabels = ['Label Created', 'Picked Up', 'In Transit', 'Out for Delivery', 'Delivered'];
         $reached         = array_search($status, $milestones, true);
         if ($status === 'failed' || $status === 'returned') $reached = 3;
       ?>
@@ -297,69 +316,74 @@ if ($rawTn !== null) {
         <?php endforeach; ?>
       </div>
 
-      <!-- Structured Metadata Grid -->
-      <div class="result-details">
-        <div class="detail-block">
-          <div class="detail-label">Origin / Sender</div>
-          <div class="detail-name"><?php echo htmlspecialchars($trackingResult['sender_name']) ?></div>
-          <div class="detail-addr"><?php echo htmlspecialchars($trackingResult['sender_address']) ?></div>
-          <?php if (!empty($trackingResult['sender_phone'])): ?>
-          <div class="detail-sub"><?php echo htmlspecialchars($trackingResult['sender_phone']) ?></div>
-          <?php endif; ?>
-        </div>
-
-        <div class="detail-block">
-          <div class="detail-label">Destination / Recipient</div>
-          <div class="detail-name"><?php echo htmlspecialchars($trackingResult['recipient_name']) ?></div>
-          <div class="detail-addr"><?php echo htmlspecialchars($trackingResult['recipient_address']) ?></div>
-          <?php if (!empty($trackingResult['recipient_phone'])): ?>
-          <div class="detail-sub"><?php echo htmlspecialchars($trackingResult['recipient_phone']) ?></div>
-          <?php endif; ?>
-        </div>
-
-        <div class="detail-block">
-          <div class="detail-label">Cargo Specifications</div>
-          <div class="detail-name">
-            <?php echo $trackingResult['weight'] ? htmlspecialchars($trackingResult['weight']) . ' kg' : 'Standard Cargo' ?>
-            · <?php echo (int)($trackingResult['pieces'] ?? 1) ?> Piece<?php echo (int)($trackingResult['pieces'] ?? 1) !== 1 ? 's' : '' ?>
+      <!-- Modern 2-Column Tracking Body -->
+      <div class="tracking-split">
+        <!-- Left: Scan History Timeline -->
+        <div class="tracking-split-main">
+          <div class="timeline-header-row">
+            <h3 class="timeline-title">Verified Scan History</h3>
+            <span class="timeline-count"><?php echo count($trackingEvents) ?> checkpoint<?php echo count($trackingEvents) !== 1 ? 's' : '' ?></span>
           </div>
-          <?php if (!empty($trackingResult['description'])): ?>
-          <div class="detail-addr"><?php echo htmlspecialchars($trackingResult['description']) ?></div>
-          <?php endif; ?>
-          <?php if (!empty($trackingResult['shipping_cost'])): ?>
-          <div class="detail-sub">Declared Charge: <?php echo htmlspecialchars($trackingResult['shipping_cost']) ?></div>
-          <?php endif; ?>
-        </div>
-      </div>
-
-      <!-- Activity Timeline -->
-      <?php if (!empty($trackingEvents)): ?>
-      <div class="timeline-section">
-        <div class="timeline-header-row">
-          <h3 class="timeline-title">Verified Scan History</h3>
-          <span class="timeline-count"><?php echo count($trackingEvents) ?> checkpoint<?php echo count($trackingEvents) !== 1 ? 's' : '' ?></span>
-        </div>
-        <div class="timeline">
-          <?php foreach (array_reverse($trackingEvents) as $i => $ev): ?>
-          <div class="tl-item <?php echo $i === 0 ? 'tl-latest' : '' ?>">
-            <div class="tl-dot" style="<?php echo $i === 0 ? 'background:' . $color . '; box-shadow:0 0 0 4px ' . $color . '2e;' : '' ?>"></div>
-            <div class="tl-body">
-              <div class="tl-top">
-                <div class="tl-status"><?php echo htmlspecialchars($ev['status']) ?></div>
-                <div class="tl-time"><?php echo date('M j, Y · g:i A', strtotime($ev['event_time'])) ?></div>
+          <?php if (!empty($trackingEvents)): ?>
+          <div class="timeline">
+            <?php foreach (array_reverse($trackingEvents) as $i => $ev): ?>
+            <div class="tl-item <?php echo $i === 0 ? 'tl-latest' : '' ?>">
+              <div class="tl-dot" style="<?php echo $i === 0 ? 'background:' . $color . '; box-shadow:0 0 0 4px ' . $color . '2e;' : '' ?>"></div>
+              <div class="tl-body">
+                <div class="tl-top">
+                  <div class="tl-status"><?php echo htmlspecialchars($ev['status']) ?></div>
+                  <div class="tl-time"><?php echo date('M j, Y · g:i A', strtotime($ev['event_time'])) ?></div>
+                </div>
+                <?php if (!empty($ev['location'])): ?>
+                <div class="tl-location"><?php echo htmlspecialchars($ev['location']) ?></div>
+                <?php endif; ?>
+                <?php if (!empty($ev['description'])): ?>
+                <div class="tl-desc"><?php echo htmlspecialchars($ev['description']) ?></div>
+                <?php endif; ?>
               </div>
-              <?php if (!empty($ev['location'])): ?>
-              <div class="tl-location"><?php echo htmlspecialchars($ev['location']) ?></div>
-              <?php endif; ?>
-              <?php if (!empty($ev['description'])): ?>
-              <div class="tl-desc"><?php echo htmlspecialchars($ev['description']) ?></div>
-              <?php endif; ?>
             </div>
+            <?php endforeach; ?>
           </div>
-          <?php endforeach; ?>
+          <?php else: ?>
+          <p style="color:var(--muted); font-size:.9rem;">Awaiting initial facility scan.</p>
+          <?php endif; ?>
         </div>
+
+        <!-- Right: Consignment Dossier -->
+        <aside class="tracking-split-side">
+          <div class="dossier-card">
+            <div class="dossier-title">Shipment Dossier</div>
+            <div class="dossier-row">
+              <span>Carrier</span>
+              <strong><?php echo htmlspecialchars($carrier['name']) ?></strong>
+            </div>
+            <div class="dossier-row">
+              <span>Service Tier</span>
+              <strong style="text-transform:capitalize;"><?php echo htmlspecialchars($trackingResult['service_type']) ?></strong>
+            </div>
+            <div class="dossier-row">
+              <span>Est. Delivery</span>
+              <strong><?php echo $trackingResult['estimated_delivery'] ? date('D, M j, Y', strtotime($trackingResult['estimated_delivery'])) : 'Pending Schedule' ?></strong>
+            </div>
+            <div class="dossier-row">
+              <span>Weight &amp; Pieces</span>
+              <strong><?php echo $trackingResult['weight'] ? htmlspecialchars($trackingResult['weight']) . ' kg' : 'Standard' ?> · <?php echo (int)($trackingResult['pieces'] ?? 1) ?> pc<?php echo (int)($trackingResult['pieces'] ?? 1) !== 1 ? 's' : '' ?></strong>
+            </div>
+            <?php if (!empty($trackingResult['shipping_cost'])): ?>
+            <div class="dossier-row">
+              <span>Declared Fee</span>
+              <strong><?php echo htmlspecialchars($trackingResult['shipping_cost']) ?></strong>
+            </div>
+            <?php endif; ?>
+            <?php if (!empty($trackingResult['description'])): ?>
+            <div class="dossier-desc">
+              <div class="dossier-desc-lbl">Manifest Description</div>
+              <div><?php echo htmlspecialchars($trackingResult['description']) ?></div>
+            </div>
+            <?php endif; ?>
+          </div>
+        </aside>
       </div>
-      <?php endif; ?>
 
       <!-- Actions -->
       <div class="result-actions">
