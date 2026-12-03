@@ -31,7 +31,7 @@
 }
 
 .hero-slide.active {
-  opacity: .56;
+  opacity: 1;
   transform: scale(1);
 }
 
@@ -39,9 +39,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 60% 55% at 75% 35%, rgba(245, 158, 11, 0.14), transparent 65%),
-    linear-gradient(95deg, rgba(7, 11, 20, 0.94) 0%, rgba(7, 11, 20, 0.74) 52%, rgba(7, 11, 20, 0.42) 100%),
-    linear-gradient(180deg, rgba(7, 11, 20, 0.35) 0%, rgba(7, 11, 20, 0.88) 100%);
+    linear-gradient(95deg, rgba(7, 11, 20, 0.78) 0%, rgba(7, 11, 20, 0.42) 48%, rgba(7, 11, 20, 0.12) 100%),
+    linear-gradient(180deg, rgba(7, 11, 20, 0.08) 0%, rgba(7, 11, 20, 0.28) 78%, rgba(7, 11, 20, 0.72) 100%);
 }
 
 .hero-slider-controls {

@@ -92,7 +92,7 @@ if ($rawTn !== null) {
   <div class="hero-slider" id="heroSlider" aria-hidden="true">
     <div class="hero-slide active" style="background-image:url('assets/images/hero-freight.jpg');" data-eyebrow="Air &amp; Ground Express · 11 Global Carriers"></div>
     <div class="hero-slide" style="background-image:url('assets/images/harbor-freight.jpg');" data-eyebrow="Ocean &amp; Port Freight · Global Maritime Corridors"></div>
-    <div class="hero-slide" style="background-image:url('assets/images/courier-delivery.jpg');" data-eyebrow="Last-Mile Delivery · Verified Doorstep Handover"></div>
+    <div class="hero-slide" style="background-image:url('assets/images/courier-delivery.jpg'); background-position:center 22%;" data-eyebrow="Last-Mile Delivery · Verified Doorstep Handover"></div>
   </div>
   <div class="hero-overlay"></div>
   <div class="hero-grid-pattern"></div>
