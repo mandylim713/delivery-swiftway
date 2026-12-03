@@ -59,6 +59,7 @@ if ($rawTn !== null) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/visual.css">
 </head>
@@ -173,6 +174,13 @@ if ($rawTn !== null) {
       <div class="tracker-caption">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
         <span>Enter your Swift-Way, DHL, FedEx, UPS, or partner carrier waybill ID to inspect live transit checkpoints and download your branded receipt.</span>
+      </div>
+
+      <div class="tracker-demo-chips">
+        <span class="demo-chip-lbl">Live Mockups:</span>
+        <a href="?tn=SWL202600001#tracking-result" class="demo-chip">SWL202600001 · Swift-Way</a>
+        <a href="?tn=DHL202600002#tracking-result" class="demo-chip">DHL202600002 · DHL</a>
+        <a href="?tn=FDX202600003#tracking-result" class="demo-chip">FDX202600003 · FedEx</a>
       </div>
     </div>
   </div>
@@ -314,6 +322,33 @@ if ($rawTn !== null) {
           <div class="milestone-lbl"><?php echo $milestoneLabels[$i] ?></div>
         </div>
         <?php endforeach; ?>
+      </div>
+
+      <!-- Live Interactive Route Map -->
+      <div class="route-map-panel">
+        <div class="route-map-bar">
+          <div class="route-map-legend">
+            <span><i style="background:#10B981;"></i> Origin</span>
+            <span><i style="background:<?php echo $color ?>;"></i> Live Checkpoint</span>
+            <span><i style="background:#0F172A;"></i> Destination</span>
+          </div>
+          <div class="route-map-actions">
+            <button type="button" class="map-ctrl-btn" id="mapThemeToggle">🌙 Dark Map</button>
+            <button type="button" class="map-ctrl-btn" id="mapRecenterBtn">⌖ Recenter Route</button>
+          </div>
+        </div>
+        <div
+          id="shipmentRouteMap"
+          class="shipment-route-map"
+          data-origin="<?php echo htmlspecialchars($trackingResult['sender_address']) ?>"
+          data-current="<?php echo htmlspecialchars($currentLoc) ?>"
+          data-dest="<?php echo htmlspecialchars($trackingResult['recipient_address']) ?>"
+          data-accent="<?php echo htmlspecialchars($carrier['accent']) ?>"
+          data-status-color="<?php echo htmlspecialchars($color) ?>"
+          data-status-label="<?php echo htmlspecialchars($label) ?>"
+          data-carrier="<?php echo htmlspecialchars($carrier['name']) ?>"
+          data-tn="<?php echo htmlspecialchars($trackingResult['tracking_number']) ?>"
+        ></div>
       </div>
 
       <!-- Modern 2-Column Tracking Body -->
@@ -532,6 +567,26 @@ if ($rawTn !== null) {
   </div>
 </section>
 
+<!-- ░░ GLOBAL DISPATCH HUB MAP ░░ -->
+<section class="section-network-map" id="network-map">
+  <div class="container">
+    <div class="network-map-head">
+      <div>
+        <div class="section-eyebrow" style="color:var(--accent-hover);">Live Infrastructure</div>
+        <h2 class="section-heading" style="color:#fff; margin-bottom:6px;">Global Transit Hub &amp; Corridor Map</h2>
+        <p style="color:rgba(255,255,255,.65); max-width:620px; font-size:.94rem;">Interactive view of our primary air cargo gateways, regional sorting hubs, and multi-carrier dispatch corridors across 4 continents.</p>
+      </div>
+      <div class="network-map-badge">
+        <span class="live-dot"></span>
+        11 Active SuperHubs · Real-Time Telemetry
+      </div>
+    </div>
+    <div class="network-map-frame">
+      <div id="globalNetworkMap" class="global-network-map"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ░░ WHY SWIFT-WAY ░░ -->
 <section class="section-whyus" id="why-us">
   <div class="container whyus-grid">
@@ -678,7 +733,9 @@ if ($rawTn !== null) {
 </footer>
 
 <div id="toast"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/maps.js"></script>
 <script>
 function copyTrackLink(tn) {
   const url = window.location.origin + '/?tn=' + encodeURIComponent(tn);
