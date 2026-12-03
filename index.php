@@ -415,7 +415,7 @@ if ($rawTn !== null) {
     <div class="bento-services">
       <div class="svc-card svc-card-featured">
         <div class="svc-img-wrap">
-          <div class="svc-img" style="background-image:url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=900&q=80&fit=crop');"></div>
+          <div class="svc-img" style="background-image:url('assets/images/hero-freight.jpg');"></div>
         </div>
         <div class="svc-body">
           <span class="svc-pill">Most Popular</span>
@@ -455,7 +455,7 @@ if ($rawTn !== null) {
 
       <div class="svc-card">
         <div class="svc-img-wrap">
-          <div class="svc-img" style="background-image:url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=600&q=80&fit=crop');"></div>
+          <div class="svc-img" style="background-image:url('assets/images/harbor-freight.jpg');"></div>
         </div>
         <div class="svc-body">
           <span class="svc-pill">Heavy Cargo</span>
@@ -467,7 +467,7 @@ if ($rawTn !== null) {
 
       <div class="svc-card">
         <div class="svc-img-wrap">
-          <div class="svc-img" style="background-image:url('https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=600&q=80&fit=crop');"></div>
+          <div class="svc-img" style="background-image:url('assets/images/courier-delivery.jpg');"></div>
         </div>
         <div class="svc-body">
           <span class="svc-pill">Everyday</span>
@@ -512,7 +512,7 @@ if ($rawTn !== null) {
 <section class="section-whyus" id="why-us">
   <div class="container whyus-grid">
     <div class="whyus-visual">
-      <div class="whyus-visual-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80&fit=crop');"></div>
+      <div class="whyus-visual-img" style="background-image:url('assets/images/harbor-freight.jpg');"></div>
       <div class="whyus-visual-overlay"></div>
       <div class="whyus-floating-stat">
         <div>
